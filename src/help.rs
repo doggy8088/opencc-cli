@@ -115,8 +115,8 @@ pub fn after_long_help() -> String {
 
   $ opencc-cli -f cn -t tw2 -i README.md -o README.zh-TW.md
 
-  # Convert a file in place (write to a temp file, then replace)
-  $ opencc-cli -i doc.md -o doc.md.tmp && mv doc.md.tmp doc.md
+  # Convert a file in place
+  $ opencc-cli -i doc.md -o doc.md
 
   # Pass multi-line text without shell quoting issues
   $ opencc-cli <<'EOF'
@@ -131,8 +131,9 @@ pub fn after_long_help() -> String {
     line endings (LF or CRLF) pass through unchanged.
   - stdout carries only converted text; errors go to stderr as 'error: ...'.
   - -o creates the file or overwrites it without asking.
-  - Never pass the same path to -i and -o: the file is truncated before it is
-    read and ends up empty. Use a temp file as shown above.
+  - -i and -o may be the same file. It is then converted in memory first, and
+    left unchanged if the input is not valid UTF-8. A shell redirect to the
+    input file ('> doc.md') still empties it before opencc-cli starts.
 
 {exit}
   0  Success

@@ -202,6 +202,86 @@ fn test_file_input_output_explicit() {
     assert!(content == "漢語" || content == "漢語\n");
 }
 
+/// Converts `path` onto itself through the given arguments and returns the new content.
+fn convert_onto_itself(input: &std::path::Path, output: &std::path::Path) -> String {
+    opencc_cmd()
+        .args(["-f", "cn", "-t", "tw2", "-i"])
+        .arg(input)
+        .arg("-o")
+        .arg(output)
+        .assert()
+        .success()
+        .stdout("");
+    fs::read_to_string(input).unwrap()
+}
+
+#[test]
+fn test_same_input_and_output_file_is_converted_in_place() {
+    let dir = tempdir().unwrap();
+    let path = dir.path().join("a.txt");
+    // Larger than any read buffer, mixed line endings, no newline at the end.
+    let input = format!("{}结束", "临时文件\r\n软件\n".repeat(20_000));
+    let expected = format!("{}結束", "臨時檔案\r\n軟體\n".repeat(20_000));
+    fs::write(&path, &input).unwrap();
+    assert!(convert_onto_itself(&path, &path) == expected);
+
+    // The same file under a different spelling of the path.
+    fs::create_dir(dir.path().join("sub")).unwrap();
+    fs::write(&path, &input).unwrap();
+    assert!(convert_onto_itself(&path, &dir.path().join("sub/../a.txt")) == expected);
+}
+
+#[test]
+fn test_linked_output_file_is_converted_in_place() {
+    let dir = tempdir().unwrap();
+    let path = dir.path().join("a.txt");
+    let hard = dir.path().join("hard.txt");
+    fs::write(&path, "软件").unwrap();
+    fs::hard_link(&path, &hard).unwrap();
+    assert_eq!(convert_onto_itself(&path, &hard), "軟體");
+
+    #[cfg(unix)]
+    {
+        let link = dir.path().join("link.txt");
+        std::os::unix::fs::symlink(&path, &link).unwrap();
+        fs::write(&path, "软件").unwrap();
+        assert_eq!(convert_onto_itself(&path, &link), "軟體");
+        assert!(fs::symlink_metadata(&link).unwrap().is_symlink());
+    }
+}
+
+#[test]
+fn test_stdin_redirected_from_the_output_file_is_converted_in_place() {
+    let dir = tempdir().unwrap();
+    let path = dir.path().join("a.txt");
+    fs::write(&path, "软件").unwrap();
+    let status = std::process::Command::new(assert_cmd::cargo::cargo_bin!("opencc-cli"))
+        .arg("-o")
+        .arg(&path)
+        .stdin(fs::File::open(&path).unwrap())
+        .status()
+        .unwrap();
+    assert!(status.success());
+    assert_eq!(fs::read_to_string(&path).unwrap(), "軟體");
+}
+
+#[test]
+fn test_failed_in_place_conversion_leaves_the_file_unchanged() {
+    let dir = tempdir().unwrap();
+    let path = dir.path().join("a.txt");
+    let input = b"\xe8\xbd\xaf\xe4\xbb\xb6\n\xff\xfe\n";
+    fs::write(&path, input).unwrap();
+    opencc_cmd()
+        .arg("-i")
+        .arg(&path)
+        .arg("-o")
+        .arg(&path)
+        .assert()
+        .failure()
+        .code(1);
+    assert_eq!(fs::read(&path).unwrap(), input);
+}
+
 #[test]
 fn test_file_input_overwrite() {
     let dir = tempdir().unwrap();
@@ -683,7 +763,7 @@ fn main() {
 }";
 
     let expected_tw2 = "\
-// 這是一個包含中文註釋 of Rust 源文件
+// 這是一個包含中文註釋 of Rust 原始檔
 fn main() {
     // 輸出問候資訊
     println!(\"你好，世界！\");

@@ -39,7 +39,7 @@ opencc-cli [OPTIONS] [COMMAND]
 - `-f, --from <LOCALE>`：來源地區/語言設定（預設：`cn`）
 - `-t, --to <LOCALE>`：目標地區/語言設定（預設：`tw2`）
 - `-i, --input <FILE>`：輸入檔案路徑。若未指定，則從標準輸入（stdin）讀取。
-- `-o, --output <FILE>`：輸出檔案路徑。若未指定，則輸出至標準輸出（stdout）。
+- `-o, --output <FILE>`：輸出檔案路徑。若未指定，則輸出至標準輸出（stdout）。可以和 `--input` 是同一個檔案，會直接轉換原檔。
 - `-h, --help`：顯示說明訊息。
 - `-V, --version`：顯示版本資訊。
 

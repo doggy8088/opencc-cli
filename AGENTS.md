@@ -11,7 +11,7 @@ Welcome! This document provides information on the architecture, development wor
 ### High-Level Components
 - **CLI Parsing (`clap`)**: Uses `clap` (v4) with standard features. Restricts the `--from` (`-f`) and `--to` (`-t`) arguments to valid, built-in OpenCC locales via strict `value_parser` arrays.
 - **Conversion Engine**: Depends on the external pure-Rust port `opencc-rust`, published on crates.io as `opencc-rs-tw2` (the dependency is renamed back to `opencc-rust` in `Cargo.toml`).
-- **Stream Processing**: Uses `BufReader` and `BufWriter` around inputs and outputs. This allows efficient conversion of massive text files and unbounded streams line-by-line without high memory consumption.
+- **Stream Processing**: Uses `BufReader` and `BufWriter` around inputs and outputs. This allows efficient conversion of massive text files and unbounded streams line-by-line without high memory consumption. When the output is the input file itself, the whole result is converted in memory before the file is overwritten.
 - **Shell Completions (`clap_complete`)**: Implements a `completions` subcommand that outputs shell scripts for `bash`, `zsh`, `fish`, `powershell`, and `elvish` directly to standard output.
 
 ---
@@ -29,7 +29,7 @@ Welcome! This document provides information on the architecture, development wor
 │   ├── main.rs           # Core CLI execution entry point
 │   └── help.rs           # -h / --help text (--help doubles as the agent-facing usage guide)
 ├── tests/
-│   └── e2e.rs            # Category-Partition & Boundary value E2E test suite (56 tests)
+│   └── e2e.rs            # Category-Partition & Boundary value E2E test suite (61 tests)
 └── .github/
     └── workflows/
         └── release.yml   # CI/CD release pipeline (managed automatically by cargo-dist)
@@ -74,7 +74,7 @@ We use a `Makefile` to simplify common commands.
 
 ## 4. Testing & Verification
 
-The testing harness in `tests/e2e.rs` consists of **56 integration tests** spanning four distinct tiers:
+The testing harness in `tests/e2e.rs` consists of **61 integration tests** spanning four distinct tiers:
 
 1. **Tier 1: Feature Coverage**:
    Happy path validations for stdin/stdout, files, default conversion configurations, completions subcommand, and help text. The locale sample table in `--help` is checked against real conversion output, so update `src/help.rs` when dictionaries change.
@@ -86,7 +86,7 @@ The testing harness in `tests/e2e.rs` consists of **56 integration tests** spann
    Multiline Wikipedia extracts, syntax code comment blocks, diff patches, and piped round-trip conversions.
 
 > [!NOTE]
-> Always run `make test` before pushing any changes. All 56 tests must pass.
+> Always run `make test` before pushing any changes. All 61 tests must pass.
 
 ---
 
