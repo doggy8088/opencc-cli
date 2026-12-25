@@ -136,6 +136,8 @@ opencc-cli completions zsh > /usr/local/share/zsh/site-functions/_opencc-cli
 ## 授權條款
 
 本專案採用 **MIT 授權條款**，詳情請參閱 [LICENSE](LICENSE) 檔案。
+
+罕用字對照表取自 Unicode 的 Unihan 資料，授權見 [LICENSE-UNICODE.txt](https://github.com/doggy8088/opencc-cli/blob/main/LICENSE-UNICODE.txt)。
 著作權所有 © 2026 [Will 保哥](https://www.facebook.com/will.fans/)。
 
 ## 台灣詞彙品質改善
