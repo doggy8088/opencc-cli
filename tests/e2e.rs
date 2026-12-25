@@ -802,22 +802,26 @@ fn test_workload_multiple_conversions_piped() {
 }
 
 #[test]
-fn test_taiwan_quality_and_idempotence() {
-    for locale in ["tw2", "twp"] {
-        let cases: Vec<_> = include_str!("taiwan-quality.tsv")
-            .lines()
-            .map(|line| line.split('\t').collect::<Vec<_>>())
-            .filter(|p| p[0] == "both" || p[0] == locale)
-            .collect();
+fn test_taiwan_quality_and_idempotence_on_every_route() {
+    let rows: Vec<Vec<&str>> = include_str!("taiwan-quality.tsv")
+        .lines()
+        .map(|line| line.split('\t').collect())
+        .collect();
+    let mut checked = 0;
+    for route in ["t", "tw", "hk", "tw2", "twp"] {
+        let cases: Vec<_> = rows.iter().filter(|row| row[0] == route).collect();
+        assert!(!cases.is_empty(), "no cases for {route}");
+        checked += cases.len();
         let source = cases.iter().map(|p| p[1]).collect::<Vec<_>>().join("\n") + "\n";
         let expected = cases.iter().map(|p| p[2]).collect::<Vec<_>>().join("\n") + "\n";
         for input in [source, expected.clone()] {
             opencc_cmd()
-                .args(["-f", "cn", "-t", locale])
+                .args(["-f", "cn", "-t", route])
                 .write_stdin(input)
                 .assert()
                 .success()
                 .stdout(expected.clone());
         }
     }
+    assert_eq!(checked, rows.len(), "a row names an unknown route");
 }
