@@ -137,6 +137,8 @@ opencc-cli completions zsh > /usr/local/share/zsh/site-functions/_opencc-cli
 
 本專案採用 **MIT 授權條款**，詳情請參閱 [LICENSE](LICENSE) 檔案。
 
+轉換字典源自 [OpenCC](https://github.com/BYVoid/OpenCC)（Apache-2.0）並經過修改，授權見 [LICENSE-OPENCC.txt](https://github.com/doggy8088/opencc-cli/blob/main/LICENSE-OPENCC.txt)。
+
 罕用字對照表取自 Unicode 的 Unihan 資料，授權見 [LICENSE-UNICODE.txt](https://github.com/doggy8088/opencc-cli/blob/main/LICENSE-UNICODE.txt)。
 著作權所有 © 2026 [Will 保哥](https://www.facebook.com/will.fans/)。
 
