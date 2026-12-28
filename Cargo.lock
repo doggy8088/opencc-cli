@@ -347,6 +347,8 @@ dependencies = [
 [[package]]
 name = "opencc-rs-tw2"
 version = "0.1.23"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac32e4cf504ddc1ed020afe70b7873a39c17069b4646399867e5f97fa9a1a91c"
 dependencies = [
  "xmltree",
 ]
