@@ -95,6 +95,16 @@ fn test_stdin_explicit_tw2_cn() {
 }
 
 #[test]
+fn test_stdin_tw2_cn_keeps_llm_and_monolith_terms() {
+    opencc_cmd()
+        .args(["-f", "tw2", "-t", "cn"])
+        .write_stdin("LLM 模型，單體應用")
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("LLM 模型，单体应用"));
+}
+
+#[test]
 fn test_stdin_explicit_twp_cn() {
     opencc_cmd()
         .args(["-f", "twp", "-t", "cn"])
