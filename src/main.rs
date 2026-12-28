@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 
 mod help;
 
-const LOCALES: [&str; 7] = ["cn", "hk", "tw", "tw2", "twp", "jp", "t"];
+const LOCALES: [&str; 8] = ["cn", "hk", "tw", "tw2", "tw2g", "twp", "jp", "t"];
 
 #[derive(Parser, Debug)]
 #[command(
@@ -30,7 +30,7 @@ struct Cli {
         value_parser = LOCALES,
         hide_possible_values = true,
         help = "Locale of the input text",
-        long_help = "Locale the input text is written in. Must match the input; it is not auto-detected.\nOne of: cn, tw2, twp, tw, hk, jp, t (see Locales below)."
+        long_help = "Locale the input text is written in. Must match the input; it is not auto-detected.\nOne of: cn, tw2, tw2g, twp, tw, hk, jp, t (see Locales below)."
     )]
     from: String,
 
@@ -42,7 +42,7 @@ struct Cli {
         value_parser = LOCALES,
         hide_possible_values = true,
         help = "Locale of the output text",
-        long_help = "Locale to convert the text into. Use tw2 for Taiwan output (recommended).\nOne of: cn, tw2, twp, tw, hk, jp, t (see Locales below)."
+        long_help = "Locale to convert the text into. Use tw2 for Taiwan output (recommended), tw2g for legal, medical or news text.\nOne of: cn, tw2, tw2g, twp, tw, hk, jp, t (see Locales below)."
     )]
     to: String,
 

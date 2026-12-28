@@ -11,7 +11,7 @@
 - **高效能轉換**：基於純 Rust 移植的 `opencc-rust`，保留內嵌字典、Trie 最長匹配與多階段轉換流程。
 - **靈活輸入輸出**：支援標準輸入輸出（stdin/stdout）管線操作，或透過參數指定輸入與輸出檔案。
 - **支援多種 Locale 預設**：
-  - 來源 / 目標 Locale 包括：`cn` (大陸)、`tw` (台灣)、`tw2` (台灣，包含繁體化與常用詞彙轉換)、`twp` (台灣，包含繁體化與大部分詞彙轉換)、`hk` (香港)、`jp` (日本新字體)。
+  - 來源 / 目標 Locale 包括：`cn` (大陸)、`tw` (台灣)、`tw2` (台灣，包含繁體化與常用詞彙轉換)、`tw2g` (同 `tw2`，給法律、醫藥、新聞等一般文件使用)、`twp` (台灣，包含繁體化與大部分詞彙轉換)、`hk` (香港)、`jp` (日本新字體)。
 - **自動 Shell 補全**：支援產生常見 Shell（bash、zsh、fish、powershell、elvish）的自動補全指令。
 
 ## 安裝方式
@@ -48,6 +48,7 @@ opencc-cli [OPTIONS] [COMMAND]
 - `cn`：簡體中文
 - `tw`：台灣繁體（字形轉換）
 - `tw2`：台灣繁體（字形與常用詞彙轉換，例如：公车 -> 公車）。日常用語用「台」（台北），正式名稱保留「臺」（國立臺灣大學、新臺幣）
+- `tw2g`：同 `tw2`，給法律、醫藥、新聞等一般文件使用。保留「程序、對象、設置、實現」等詞（行政程序、設置專責機構），「应用程序、系统设置」這類明確的軟體用語仍會轉換
 - `twp`：台灣繁體（字形與大部分詞彙轉換，例如：出租车 -> 計程車）
 - `hk`：香港繁體
 - `jp`：日本新字體
@@ -144,6 +145,6 @@ opencc-cli completions zsh > /usr/local/share/zsh/site-functions/_opencc-cli
 
 ## 台灣詞彙品質改善
 
-`tw2` / `twp` 的共用詞彙規則、語境限制、測試結果與效能對照，請見 [台灣詞彙品質說明](https://github.com/doggy8088/opencc-rust/blob/main/quality/README.md)。
+`tw2` / `tw2g` / `twp` 的共用詞彙規則、語境限制、測試結果與效能對照，請見 [台灣詞彙品質說明](https://github.com/doggy8088/opencc-rust/blob/main/quality/README.md)。
 
 多語言工作區開發請將 `opencc-rust` 放在同層，使用 `make test` / `make build`；Makefile 會套用本機核心。正式發布 CLI 前，需先發布 `opencc-rs-tw2` 0.1.3。

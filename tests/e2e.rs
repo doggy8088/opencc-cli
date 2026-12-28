@@ -818,7 +818,7 @@ fn test_taiwan_quality_and_idempotence_on_every_route() {
         .map(|line| line.split('\t').collect())
         .collect();
     let mut checked = 0;
-    for route in ["t", "tw", "hk", "tw2", "twp"] {
+    for route in ["t", "tw", "hk", "tw2", "twp", "tw2g"] {
         let cases: Vec<_> = rows.iter().filter(|row| row[0] == route).collect();
         assert!(!cases.is_empty(), "no cases for {route}");
         checked += cases.len();

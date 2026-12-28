@@ -36,6 +36,7 @@ pub fn after_help() -> String {
         "\
 {locales}
   {tw2}  Taiwan Traditional + Taiwan phrases  ★ recommended, default --to
+  {tw2g} tw2 for general documents (legal, medical, news)
   {twp}  Taiwan Traditional + broader Taiwan vocabulary
   {tw}   Taiwan Traditional, character forms only
   {hk}   Hong Kong Traditional
@@ -52,6 +53,7 @@ Run 'opencc-cli --help' for the full guide (locale details, behavior, exit codes
         locales = heading("Locales"),
         examples = heading("Examples"),
         tw2 = literal("tw2"),
+        tw2g = literal("tw2g"),
         twp = literal("twp"),
         tw = literal("tw"),
         hk = literal("hk"),
@@ -71,6 +73,10 @@ pub fn after_long_help() -> String {
        ★ Recommended for any Taiwan output: best overall conversion quality.
        Uses 台 in everyday words (台北, 台灣) and keeps 臺 in official names
        (國立臺灣大學, 新臺幣).
+  {tw2g} The same as tw2, for legal, medical, news and other general documents.
+       Keeps words that are software terms only in software text: 程序, 對象,
+       支持, 設置, 實現, 性能, 類型. Clear software phrases still change
+       (应用程序 → 應用程式, 系统设置 → 系統設定).
   {twp}  Taiwan Traditional: characters + the broader upstream OpenCC Taiwan
        phrase set (出租车 → 計程車). Uses 臺 everywhere (臺北).
   {tw}   Taiwan Traditional: character forms only; vocabulary is unchanged.
@@ -147,6 +153,7 @@ pub fn after_long_help() -> String {
         exit = heading("Exit status"),
         cn = literal("cn"),
         tw2 = literal("tw2"),
+        tw2g = literal("tw2g"),
         twp = literal("twp"),
         tw = literal("tw"),
         hk = literal("hk"),
