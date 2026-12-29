@@ -332,7 +332,7 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
 name = "opencc-cli"
-version = "0.1.25"
+version = "0.1.26"
 dependencies = [
  "anyhow",
  "assert_cmd",
@@ -346,9 +346,9 @@ dependencies = [
 
 [[package]]
 name = "opencc-rs-tw2"
-version = "0.1.24"
+version = "0.1.25"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af1416c776fb33ac19ffc76310c9986109bd82fa7d47a3c44126d42c25fb65cf"
+checksum = "cf83739f713fe0371049234fba8840f160f3f3658de371e6e882c8d1626229fe"
 dependencies = [
  "xmltree",
 ]
